@@ -21,7 +21,7 @@ public class Menu {
         switch(choice){
             case 1:
                 System.out.println("This is for the Registration :-");
-            break;
+                break;
             case 2:
                 System.out.println("This is for the Login :-");
                 break;

@@ -5,16 +5,37 @@ public class StudentInfo{
     String name,rolno,email,dob,password;
 
     System.out.println("Welcome for the Students Registeration !:-");
+
+    do{
     System.out.println("Enter your name : ");
-    name = scanner.nextLine();
+    name = scanner.nextLine().trim();
+    }while(name.isEmpty() || !name.matches("[a-zA-Z ]+"));
+    
+    do{
     System.out.println("Enter your rollno : ");
-    rolno = scanner.nextLine();
+    rolno = scanner.nextLine().trim();
+    }while(rolno.isEmpty()|| !rolno.matches("[0-9]{2}[A-Z]{3}[0-9]{3}"));
+
+    do{
     System.out.println("Enter your emailId : ");
-    email = scanner.nextLine();
+    email = scanner.nextLine().trim();
+    }while(email.isEmpty() ||
+        !email.matches("[a-zA-Z0-9._%+-]+@kongu\\.edu"));
+
+    do{
     System.out.println("Enter your Password : ");
-    password = scanner.nextLine();
+    password = scanner.nextLine().trim();
+    }while(password.isEmpty()|| password.length() < 8 ||
+                        !password.matches(".*[A-Z].*") ||
+                        !password.matches(".*[a-z].*") ||
+                        !password.matches(".*[0-9].*") ||
+                        !password.matches(".*[^a-zA-Z0-9].*"));
+
+    do{
     System.out.println("Enter your dob : ");
-     dob = scanner.nextLine();
+    dob = scanner.nextLine().trim();
+    }while(dob.isEmpty() || !dob.matches("\\d{2}/\\d{2}/\\d{4}"));
+
 
     Student s1 = new Student(name,email,password,dob,rolno);
     s1.display();
