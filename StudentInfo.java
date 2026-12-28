@@ -1,28 +1,4 @@
 import java.util.*;
-class Student{
-    String name;
-    String rolno;
-    String email;
-    String password;
-    String dob;
-
-    public Student(String name,String email,String password,String dob,String rolno){
-        this.name = name;
-        this.rolno = rolno;
-        this.email = email;
-        this.password = password;
-        this.dob = dob;
-    }
-
-    public void display(){
-
-        System.out.println("Student name is : "+name);
-        System.out.println("Student rollno is : "+rolno);
-        System.out.println("Student emailID is : "+email);
-        System.out.println("Student Date of Birth is : "+dob);
-        
-    }
-}
 public class StudentInfo{
     public static void main(String[] args) {
     Scanner scanner = new Scanner(System.in);
@@ -42,6 +18,9 @@ public class StudentInfo{
 
     Student s1 = new Student(name,email,password,dob,rolno);
     s1.display();
+
+    Menu obj1 = new Menu(scanner);
+    obj1.displaymenu();
 
     scanner.close();
     }
