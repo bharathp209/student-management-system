@@ -14,9 +14,15 @@ public class Menu {
         System.out.println("3.Exist");
 
         System.out.println("Enter your choice : ");
-
-        if(scanner.hasNextInt()){
+        
+            try{
             choice = scanner.nextInt();
+            }catch(InputMismatchException e){
+            System.out.println("Invalid Input.Please enter the valid input !");
+            scanner.next();
+            choice=0;
+            continue;
+        }
 
         switch(choice){
             case 1:
@@ -31,11 +37,6 @@ public class Menu {
             default:
                 System.out.println("Invalid Option. Select the valid option");
                 break;
-        }
-         }else{
-            System.out.println("Invalid Input.Please enter the valid input !");
-            scanner.next();
-            choice=0;
         }
         }while(choice != 3);
     }
