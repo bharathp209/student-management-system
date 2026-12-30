@@ -36,7 +36,7 @@ public class StudentInfo{
     dob = scanner.nextLine().trim();
     }while(dob.isEmpty() || !dob.matches("\\d{2}/\\d{2}/\\d{4}"));
 
-
+    
     Student s1 = new Student(name,email,password,dob,rolno);
     s1.display();
 
