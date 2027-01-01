@@ -41,18 +41,19 @@ public class StudentInfo{
     // dob = scanner.nextLine().trim();
     // }while(dob.isEmpty() || !dob.matches("\\d{2}/\\d{2}/\\d{4}"));
 
+    // Date validation 
     DateTimeFormatter formatter =
         DateTimeFormatter.ofPattern("dd/MM/uuuu")
-        .withResolverStyle(ResolverStyle.STRICT);
+        .withResolverStyle(ResolverStyle.STRICT);  // Strictly in the given format only 
 
     boolean validDOB = false;
 
 while (!validDOB) {
     System.out.println("Enter your DOB (DD/MM/YYYY): ");
-    dob = scanner.nextLine().trim();
+    dob = scanner.nextLine().trim(); // get input dob
 
     try {
-        LocalDate parsedDOB = LocalDate.parse(dob, formatter);
+        LocalDate parsedDOB = LocalDate.parse(dob, formatter); // class to check whether the date is till now are not 
 
         if (parsedDOB.isBefore(LocalDate.now())) {
             validDOB = true;
@@ -60,6 +61,7 @@ while (!validDOB) {
             System.out.println("DOB cannot be today or a future date!");
         }
 
+        // To handle the exception caused by the Date formality 
     } catch (DateTimeParseException e) {
         System.out.println("Invalid DOB! Please enter a valid calendar date.");
     }
@@ -68,7 +70,11 @@ while (!validDOB) {
     Student s1 = new Student(name,email,password,dob="",rolno);
     s1.display();
 
-    Menu obj1 = new Menu(scanner);
+    StudentsFile obj2 = new StudentsFile();
+    obj2.writeStudent(s1);
+    obj2.readStudent();
+
+     Menu obj1 = new Menu(scanner);
     obj1.displaymenu();
 
     scanner.close();
